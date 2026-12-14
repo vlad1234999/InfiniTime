@@ -464,6 +464,22 @@ void DisplayApp::LoadApp(Apps app, DisplayApp::FullRefreshDirections direction) 
     case Apps::Paddle:
       currentScreen = std::make_unique<Screens::Paddle>(this, lvgl);
       break;
+        case Apps::Games:
+      currentScreen = std::make_unique<Screens::GamesMenu>(this);
+      break;
+    case Apps::Snake:
+      currentScreen = std::make_unique<Screens::Snake>();
+      ReturnApp(Apps::Games, FullRefreshDirections::Down, TouchEvents::SwipeRight);
+      break;
+    case Apps::Tetris:
+      currentScreen = std::make_unique<Screens::Tetris>();
+      ReturnApp(Apps::Games, FullRefreshDirections::Down, TouchEvents::SwipeRight);
+      break;
+    case Apps::Calculator:
+      currentScreen = std::make_unique<Screens::Calculator>();
+      ReturnApp(Apps::Games, FullRefreshDirections::Down, TouchEvents::SwipeRight);
+      break;
+
     case Apps::Music:
       currentScreen = std::make_unique<Screens::Music>(this, systemTask->nimble().music());
       break;
