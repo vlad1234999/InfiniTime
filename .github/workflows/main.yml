@@ -37,7 +37,10 @@ jobs:
           SOURCES_DIR: .
           CMAKE_FLAGS: "-DTARGET_DEVICE=MOY-TFK5 -DBUILD_DFU=1 -DBUILD_RESOURCES=0"
 
-        run: /opt/build.sh pinetime-mcuboot-app
+        run: |
+          mkdir -p build && cd build
+          cmake -DARM_NONE_EABI_TOOLCHAIN_PATH=/opt/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi -DNRF5_SDK_PATH=/opt/nRF5_SDK_15.3.0_59ac345 -DTARGET_DEVICE=MOY-TFK5 -DBUILD_DFU=1 -DBUILD_RESOURCES=0 ..
+          make -j$(nproc) pinetime-mcuboot-app
       # Unzip the package because Upload Artifact will zip up the files
       - name: Unzip DFU package
         run: unzip ./build/output/pinetime-mcuboot-app-dfu-*.zip -d ./build/output/pinetime-mcuboot-app-dfu
