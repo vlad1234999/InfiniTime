@@ -39,6 +39,10 @@ namespace Pinetime {
       SettingChimes,
       SettingShakeThreshold,
       SettingBluetooth,
+      Games,
+      Snake,
+      Tetris,
+      Calculator,
       Error
     };
   }
