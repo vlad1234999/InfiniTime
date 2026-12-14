@@ -47,7 +47,7 @@ namespace Pinetime {
           {Symbols::music, Apps::Music},
 
           {Symbols::paintbrush, Apps::Paint},
-          {Symbols::paddle, Apps::Paddle},
+          {Symbols::paddle, Apps::Games},
           {"2", Apps::Twos},
           {Symbols::chartLine, Apps::Motion},
           {Symbols::drum, Apps::Metronome},
