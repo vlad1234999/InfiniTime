@@ -35,7 +35,9 @@ jobs:
         shell: bash
         env:
           SOURCES_DIR: .
-        run: /opt/build.sh all
+          CMAKE_FLAGS: "-DTARGET_DEVICE=MOY-TFK5 -DBUILD_DFU=1 -DBUILD_RESOURCES=0"
+
+        run: /opt/build.sh pinetime-mcuboot-app
       # Unzip the package because Upload Artifact will zip up the files
       - name: Unzip DFU package
         run: unzip ./build/output/pinetime-mcuboot-app-dfu-*.zip -d ./build/output/pinetime-mcuboot-app-dfu
@@ -49,12 +51,6 @@ jobs:
         with:
           name: InfiniTime MCUBoot image ${{ github.head_ref }}
           path: ./build/output/pinetime-mcuboot-app-image-*.bin
-      - name: Upload resources artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: InfiniTime resources ${{ github.head_ref }}
-          path: ./build/output/infinitime-resources-*.zip
-
   build-simulator:
     runs-on: ubuntu-latest
     steps:
