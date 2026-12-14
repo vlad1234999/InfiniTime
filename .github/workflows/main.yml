@@ -2,12 +2,13 @@ name: CI
 
 # Run this workflow whenever the build may be affected
 on:
-  push:
-    branches: [ master, develop ]
+ workflow_dispatch:
+ push:
+    branches: [ master, develop, p8b ]
     paths-ignore:
       - 'doc/**'
       - '**.md'
-  pull_request:
+ pull_request:
     branches: [ develop ]
     paths-ignore:
       - 'doc/**'
